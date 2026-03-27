@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Sora:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Sora', sans-serif;
+
+  --bg-base:    #0C0A08;
+  --bg-surface: #141210;
+  --bg-card:    #1C1814;
+  --bg-hover:   #241F18;
+
+  --border:     #2E2720;
+  --border-warm:#4A3A28;
+
+  --wood-light: #D4892A;
+  --wood-mid:   #B87520;
+  --wood-dark:  #7A4A12;
+
+  --text-primary:   #F5F0E8;
+  --text-secondary: #A09070;
+  --text-muted:     #5A4E3C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-warm);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wood-dark);
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Shimmer skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 25%,
+    var(--bg-hover) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Wood accent line */
+.wood-line {
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--wood-light), var(--wood-dark));
+  border-radius: 1px;
+}
+
+/* Tab active indicator */
+.tab-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: linear-gradient(180deg, var(--wood-light), var(--wood-dark));
+  border-radius: 0 2px 2px 0;
+}
+
+/* Drop zone */
+.drop-zone-active {
+  border-color: var(--wood-light) !important;
+  background-color: rgba(212, 137, 42, 0.05) !important;
+}
+
+/* Result card hover */
+.result-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.result-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Progress bar */
+.progress-bar {
+  background: linear-gradient(90deg, var(--wood-dark), var(--wood-light));
+  transition: width 0.3s ease;
+}
